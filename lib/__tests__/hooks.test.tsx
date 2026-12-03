@@ -57,7 +57,7 @@ describe('useSettings (shared store)', () => {
   });
 
   it('updating from one consumer re-renders all consumers', async () => {
-    render(
+    await render(
       <>
         <SettingsProbe id="a" />
         <SettingsProbe id="b" />
@@ -83,7 +83,7 @@ describe('useEntries (shared store)', () => {
   });
 
   it('upserting from one consumer re-renders all consumers', async () => {
-    render(
+    await render(
       <>
         <EntriesProbe id="a" />
         <EntriesProbe id="b" />
@@ -121,7 +121,7 @@ describe('usePersons (shared store)', () => {
   });
 
   it('adding from one consumer re-renders all consumers', async () => {
-    render(
+    await render(
       <>
         <PersonsProbe id="a" />
         <PersonsProbe id="b" />
@@ -165,7 +165,7 @@ describe('useEntriesForPerson', () => {
   });
 
   it('filters the shared store to one person', async () => {
-    render(<PersonEntriesProbe />);
+    await render(<PersonEntriesProbe />);
     await act(async () => {});
     expect(screen.getByTestId('p1-count').props.children).toBe(0);
 
@@ -199,7 +199,7 @@ describe('useActiveDate (shared store)', () => {
   });
 
   it('setting from one consumer re-renders all consumers', async () => {
-    render(
+    await render(
       <>
         <ActiveDateProbe id="a" />
         <ActiveDateProbe id="b" />

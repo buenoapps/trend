@@ -76,23 +76,23 @@ describe('useT', () => {
     __resetI18nForTest();
   });
 
-  it('returns a new function reference whenever the locale changes', () => {
+  it('returns a new function reference whenever the locale changes', async () => {
     const refs: TFunction[] = [];
     function Probe() {
       refs.push(useT());
       return <Text testID="probe">x</Text>;
     }
-    render(<Probe />);
+    await render(<Probe />);
     const first = refs[refs.length - 1];
 
-    act(() => {
+    await act(() => {
       setLocale('de');
     });
     const second = refs[refs.length - 1];
     expect(second).not.toBe(first);
     expect(second('tabs.today')).toBe('Heute');
 
-    act(() => {
+    await act(() => {
       setLocale('fr');
     });
     const third = refs[refs.length - 1];
@@ -100,15 +100,15 @@ describe('useT', () => {
     expect(third('tabs.today')).toBe('Aujourd’hui');
   });
 
-  it('keeps the same reference across renders when the locale is unchanged', () => {
+  it('keeps the same reference across renders when the locale is unchanged', async () => {
     const refs: TFunction[] = [];
     function Probe({ tick }: { tick: number }) {
       refs.push(useT());
       return <Text testID="probe">{tick}</Text>;
     }
-    const { rerender } = render(<Probe tick={0} />);
+    const { rerender } = await render(<Probe tick={0} />);
     const first = refs[refs.length - 1];
-    rerender(<Probe tick={1} />);
+    await rerender(<Probe tick={1} />);
     const second = refs[refs.length - 1];
     expect(second).toBe(first);
   });

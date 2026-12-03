@@ -49,8 +49,12 @@ export default function PersonLayout() {
         name="index"
         options={{
           tabBarLabel: t('person.tabChart'),
-          tabBarIcon: ({ color }) => (
-            <IconSymbol name="chart.line.uptrend.xyaxis" size={24} color={color} />
+          tabBarIcon: ({ focused }) => (
+            <IconSymbol
+              name="chart.line.uptrend.xyaxis"
+              size={24}
+              color={focused ? palette.tabIconSelected : palette.tabIconDefault}
+            />
           ),
         }}
       />
@@ -58,7 +62,13 @@ export default function PersonLayout() {
         name="history"
         options={{
           tabBarLabel: t('person.tabHistory'),
-          tabBarIcon: ({ color }) => <IconSymbol name="clock.fill" size={24} color={color} />,
+          tabBarIcon: ({ focused }) => (
+            <IconSymbol
+              name="clock.fill"
+              size={24}
+              color={focused ? palette.tabIconSelected : palette.tabIconDefault}
+            />
+          ),
         }}
       />
       <Tabs.Screen name="settings" options={{ href: null }} />
