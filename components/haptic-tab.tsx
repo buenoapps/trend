@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
-import type { BottomTabBarButtonProps } from 'expo-router/build/react-navigation/bottom-tabs/types';
-import { PlatformPressable } from 'expo-router/build/react-navigation/elements';
+import type { BottomTabBarButtonProps } from 'expo-router/tabs';
+import { PlatformPressable } from 'expo-router/react-navigation';
 
 export function HapticTab(props: BottomTabBarButtonProps) {
   return (
